@@ -1531,7 +1531,7 @@ explains how to choose the places, with worked examples. A place that matches
 nothing is named on standard error.
 
 Six of them take fixed values and it is worth knowing them exactly. --workplace
-is one of Remote Solely, Remote OK, Hybrid or On-site. --employment is one of
+is one of Remote, Hybrid or On-site. --employment is one of
 FULL_TIME, PART_TIME, CONTRACTOR, INTERN or TEMPORARY. --experience is the years
 of experience the job asks for and is one of 0-2, 2-5, 5-10 or 10+. --education
 is the degree the job asks for and is one of high school, associate degree,

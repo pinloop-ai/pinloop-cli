@@ -146,44 +146,44 @@ export function fullCountryName(said: string): string {
  * hyphens and underscores read as spaces, with the stored value each one stands
  * for.
  *
- * The postings table stores exactly four workplace values, "Remote Solely",
- * "Remote OK", "Hybrid" and "On-site" (ALLOWED_WORKPLACE in
- * src/normalize/contract.ts), and a search, list, count or collection refuses
- * any other spelling. The published description of the field used to say
- * "Remote, hybrid or on-site", so an AI's first try ("remote") was refused
- * (found by the chat abilities page on branch user-testing-tool, 2026-09-30).
- * "Remote Solely" is a job done fully remotely; "Remote OK" is a job that
- * allows remote work, so a plain "remote" means "Remote Solely".
+ * The workplace values are "Remote", "Hybrid" and "On-site" (ALLOWED_WORKPLACE
+ * in src/normalize/contract.ts, since 2026-11-26), and a search, list, count or
+ * collection refuses any other spelling. Every everyday way of saying remote,
+ * including the older stored spellings "Remote Solely" and "Remote OK" that
+ * a person may still type, means "Remote". The published description of the
+ * field used to say "Remote, hybrid or on-site", so an AI's first try
+ * ("remote") was refused (found by the chat abilities page on branch
+ * user-testing-tool, 2026-09-30).
  *
- * The four stored values are typed out here rather than imported for the same
+ * The three values are typed out here rather than imported for the same
  * reason the country names above are: the installed `pinloop` command runs this
  * file and may import only from src/cli/ and src/shared/.
  * src/shared/filter.test.ts checks that every value this list hands back is one
- * of the stored ones.
+ * of the three.
  */
 const WORKPLACE_WORDS: Readonly<Record<string, string>> = {
-  'remote solely': 'Remote Solely',
-  remote: 'Remote Solely',
-  'remote only': 'Remote Solely',
-  'only remote': 'Remote Solely',
-  'fully remote': 'Remote Solely',
-  'full remote': 'Remote Solely',
-  'all remote': 'Remote Solely',
-  '100% remote': 'Remote Solely',
-  'remote first': 'Remote Solely',
-  wfh: 'Remote Solely',
-  'work from home': 'Remote Solely',
-  'working from home': 'Remote Solely',
-  'from home': 'Remote Solely',
-  'remote ok': 'Remote OK',
-  'remote okay': 'Remote OK',
-  'remote friendly': 'Remote OK',
-  'remote optional': 'Remote OK',
-  'remote possible': 'Remote OK',
-  'remote allowed': 'Remote OK',
-  'remote eligible': 'Remote OK',
-  'remote available': 'Remote OK',
-  'open to remote': 'Remote OK',
+  'remote solely': 'Remote',
+  remote: 'Remote',
+  'remote only': 'Remote',
+  'only remote': 'Remote',
+  'fully remote': 'Remote',
+  'full remote': 'Remote',
+  'all remote': 'Remote',
+  '100% remote': 'Remote',
+  'remote first': 'Remote',
+  wfh: 'Remote',
+  'work from home': 'Remote',
+  'working from home': 'Remote',
+  'from home': 'Remote',
+  'remote ok': 'Remote',
+  'remote okay': 'Remote',
+  'remote friendly': 'Remote',
+  'remote optional': 'Remote',
+  'remote possible': 'Remote',
+  'remote allowed': 'Remote',
+  'remote eligible': 'Remote',
+  'remote available': 'Remote',
+  'open to remote': 'Remote',
   hybrid: 'Hybrid',
   'hybrid remote': 'Hybrid',
   'partly remote': 'Hybrid',
@@ -204,9 +204,9 @@ const WORKPLACE_WORDS: Readonly<Record<string, string>> = {
 };
 
 /**
- * The stored workplace value a person or an agent meant, such as "Remote
- * Solely" for "remote", "fully remote" or "WFH", "On-site" for "onsite" or "in
- * person", and "Hybrid" for "hybrid", in any capitals. Anything else comes back
+ * The workplace value a person or an agent meant, such as "Remote" for
+ * "remote", "fully remote", "WFH" or the older "Remote Solely", "On-site" for
+ * "onsite" or "in person", and "Hybrid" for "hybrid", in any capitals. Anything else comes back
  * as it was written with the spaces around it removed, so the check that
  * refuses an unknown workplace still names every value it takes.
  *
@@ -335,6 +335,7 @@ function firstRuleThisRowFails(
     if (workplace === null || workplace === undefined || workplace === '') {
       return `the workplace rule: this posting stores no workplace kind, so it cannot be ${wantedWorkplace}`;
     }
+    // A stored Remote, Remote Solely or Remote OK is Remote (Andrew folded Remote OK into Remote on 2026-11-29).
     if (workplaceValue(String(workplace)) !== wantedWorkplace) {
       return `the workplace rule: this posting's workplace is ${String(workplace)}, not ${wantedWorkplace}`;
     }
